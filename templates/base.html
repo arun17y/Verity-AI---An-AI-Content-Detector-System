@@ -1,0 +1,90 @@
+<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verity AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+<div class="flex min-h-screen">
+  <!-- Sidebar Navigation -->
+  <aside class="w-20 md:w-60 bg-white border-r border-emerald-100 flex flex-col justify-between py-6 px-2 md:px-4 sticky top-0 z-40 shadow-md transition-all duration-300">
+    <div>
+      <!-- Sidebar Nav Links -->
+      <nav class="space-y-2 flex flex-col">
+        <a href="{{ url_for('home') }}" class="group flex items-center px-3 py-2 rounded-lg transition hover:bg-emerald-50 {% if request.endpoint == 'home' %}bg-emerald-100{% endif %}">
+          <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9v7a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-4H9v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+          <span class="ml-3 hidden md:inline">Home</span>
+        </a>
+        <a href="{{ url_for('analyze') }}" class="group flex items-center px-3 py-2 rounded-lg transition hover:bg-emerald-50 {% if request.endpoint == 'analyze' %}bg-emerald-100{% endif %}">
+          <svg class="h-6 w-6 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <span class="ml-3 hidden md:inline">Analyze</span>
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="group flex items-center px-3 py-2 rounded-lg transition hover:bg-emerald-50 {% if request.endpoint == 'dashboard' %}bg-emerald-100{% endif %}">
+          <svg class="h-6 w-6 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="6" height="6" x="3" y="3" /><rect width="6" height="6" x="15" y="3"/><rect width="6" height="6" x="3" y="15"/><rect width="6" height="6" x="15" y="15"/></svg>
+          <span class="ml-3 hidden md:inline">Dashboard</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar bottom: Human icon and login/logout -->
+    <div class="flex flex-col gap-2 items-center md:items-start mt-12">
+      <div class="flex items-center gap-2 my-1">
+        <div class="w-10 h-10 bg-emerald-200 rounded-full flex items-center justify-center shadow">
+          <svg class="w-7 h-7 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.2 2.6-6 8-6s8 2.8 8 6"/>
+          </svg>
+        </div>
+        <div class="hidden md:block">
+          <span class="text-emerald-700 text-base font-semibold">
+            {% if user %}{{ user }}{% else %}Guest{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <!-- Only one login or logout/signout button visible -->
+      {% if user %}
+        <a href="{{ url_for('logout') }}"
+           class="mt-1 md:mt-0 px-3 py-2 text-sm rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-medium flex items-center gap-2 transition">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1" />
+          </svg>
+          Sign Out
+        </a>
+      {% else %}
+        <a href="{{ url_for('login') }}"
+           class="mt-1 md:mt-0 px-3 py-2 text-sm rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 font-medium flex items-center gap-2 transition">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1" />
+          </svg>
+          Sign In
+        </a>
+      {% endif %}
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 flex flex-col bg-gray-50">
+    <div class="max-w-5xl mx-auto px-4 py-6 w-full flex-1">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="p-4 mb-4 rounded text-white {% if cat=='success' %}bg-green-500{% elif cat=='danger' %}bg-red-500{% else %}bg-gray-500{% endif %}">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

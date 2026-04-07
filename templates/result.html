@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-7 rounded-2xl shadow-lg">
+  <h2 class="text-2xl font-bold mb-3 text-emerald-700">Analysis Result</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center mb-3">
+    <div class="flex flex-col justify-center">
+      <canvas id="chart" class="mx-auto w-[180px] h-[180px] sm:w-[140px] sm:h-[140px]" style="max-width:160px;max-height:160px;"></canvas>
+      <div class="flex items-center justify-center gap-2 mt-2">
+        <span class="inline-block w-4 h-4 bg-emerald-400 rounded-full"></span>
+        <span class="text-sm font-medium text-emerald-700">Human</span>
+        <span class="inline-block w-4 h-4 bg-red-300 rounded-full ml-4"></span>
+        <span class="text-sm font-medium text-red-600">AI</span>
+      </div>
+    </div>
+    <div>
+      <div class="p-4 rounded-xl border bg-gray-50 border-emerald-100 mb-4">
+        <p class="text-emerald-700 text-lg">AI-generated likelihood: <b class="text-red-600 text-xl">{{ analysis.ai_score }}%</b><br>
+        Human-written likelihood: <b class="text-emerald-600 text-xl">{{ analysis.human_score }}%</b></p>
+      </div>
+      <div class="bg-white py-3 px-4 rounded-lg text-gray-700 border border-gray-200 shadow-sm">
+        <b>How to read this result?</b><br>
+        <span class="text-gray-600 text-sm">Higher human % = more likely written by a person. Higher AI % = more machine-written.<br>
+        The color highlights below show which parts are "AI-like" (<span class="ai">red</span>) and which are "Human-like" (<span class="human">green</span>).</span>
+      </div>
+    </div>
+  </div>
+  <div class="mt-6 p-5 bg-gradient-to-br from-blue-50 via-emerald-50 to-white rounded-lg leading-relaxed min-h-[90px] border border-emerald-100 shadow-inner overflow-x-auto">
+    {{ analysis.highlighted_text|safe }}
+  </div>
+  <div class="mt-8 text-gray-500 text-sm text-center">
+    <b>What does Verity AI do?</b><br>
+    This tool uses Google Gemini to estimate whether text was made by AI, a human, or both. Use responsibly for education and curiosity!
+  </div>
+</div>
+<script>
+new Chart(document.getElementById('chart'), {
+  type: 'pie',
+  data: {
+    labels: ['AI-generated', 'Human-written'],
+    datasets: [{
+      data: [{{ analysis.ai_score }}, {{ analysis.human_score }}],
+      backgroundColor: ['#F87171','#34D399']
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false }
+    },
+    animation: { animateScale: true },
+    layout: {
+      padding: 0
+    }
+  }
+});
+</script>
+{% endblock %}

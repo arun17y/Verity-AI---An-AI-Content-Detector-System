@@ -1,0 +1,73 @@
+<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - Verity AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Admin Dashboard</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    
+    <h3>Registered Users</h3>
+    <table border="1" cellpadding="5" cellspacing="0" width="100%">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+        </tr>
+      </thead> 
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user['id'] }}</td>
+          <td>{{ user['name'] or 'N/A' }}</td>
+          <td>{{ user['email'] }}</td>
+          <td>{{ user['role'] or 'user' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    
+    <h3>Recent Analyses</h3>
+    <table border="1" cellpadding="5" cellspacing="0" width="100%">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User ID</th>
+          <th>Title</th>
+          <th>AI Score</th>
+          <th>Human Score</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for analysis in analyses %}
+        <tr>
+          <td>{{ analysis['id'] }}</td>
+          <td>{{ analysis['user_id'] }}</td>
+          <td>{{ analysis['title'] or '' }}</td>
+          <td>{{ '{:.2%}'.format(analysis['ai_score']) if analysis['ai_score'] is not none else 'N/A' }}</td>
+          <td>{{ '{:.2%}'.format(analysis['human_score']) if analysis['human_score'] is not none else 'N/A' }}</td>
+          <td>{{ analysis['created_at'] | datetime_format }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <p><a href="{{ url_for('home') }}">Back to Home</a></p>
+  </div>
+</body>
+</html>

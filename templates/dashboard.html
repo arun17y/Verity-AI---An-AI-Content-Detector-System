@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow">
+  <h2 class="text-2xl font-bold mb-4">My Analyses</h2>
+  <a href="{{ url_for('analyze') }}" 
+     class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded mb-4 inline-block">
+     New Analysis
+  </a>
+
+  {% if analyses %}
+    <table class="w-full table-auto border-collapse">
+      <thead>
+        <tr class="bg-gray-100 text-left">
+          <th class="p-2">Date</th>
+          <th class="p-2">AI Score</th>
+          <th class="p-2">Human Score</th>
+          <th class="p-2">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in analyses %}
+        <tr class="border-b">
+      
+          <td class="p-2">{{ a['created_at'] | datetime_format }}</td>
+          <td class="p-2">{{ a['ai_score'] }}%</td>
+          <td class="p-2">{{ a['human_score'] }}%</td>
+          <td class="p-2">
+            <a href="{{ url_for('download_report', analysis_id=a['id']) }}" 
+               class="text-blue-500 hover:underline">Download</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="text-gray-500">No analyses yet. Run your first one!</p>
+  {% endif %}
+</div>
+{% endblock %}

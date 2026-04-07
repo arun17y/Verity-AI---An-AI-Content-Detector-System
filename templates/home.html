@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="text-center py-14 px-2 sm:px-8 bg-gradient-to-tr from-emerald-50 to-blue-50 rounded-xl shadow mb-6">
+  <h1 class="text-4xl sm:text-5xl font-extrabold text-emerald-700 mb-2">AI Content Detection Made Simple</h1>
+  <p class="text-lg text-gray-700 mb-5 max-w-2xl mx-auto">Verity AI tells you instantly whether your text is AI-generated or human-written, with clear scores and highlights.</p>
+  <div class="flex flex-col items-center space-y-4 sm:space-y-0 sm:flex-row sm:space-x-4 justify-center mb-6">
+    <a href="{{ url_for('analyze') }}" class="px-8 py-3 bg-gradient-to-r from-emerald-500 to-green-400 text-white font-semibold rounded-xl shadow-lg hover:from-emerald-600 hover:to-green-500 transition">Analyze Text Now</a>
+    <a href="{{ url_for('signup') }}" class="px-8 py-3 bg-white text-emerald-600 border border-emerald-300 font-semibold rounded-xl shadow hover:bg-emerald-50 transition">Create Account</a>
+  </div>
+  <div class="text-gray-500 text-sm max-w-2xl mx-auto">just click "Analyze Text Now"</div>
+</section>
+
+<section class="grid md:grid-cols-3 gap-6 mt-12">
+  <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl border-l-4 border-emerald-400 transition">
+    <h3 class="text-lg font-semibold mb-1 text-emerald-700">Accurate Analysis</h3>
+    <p class="text-gray-600 text-base">Powered by Gemini AI for reliable, actual predictions.</p>
+  </div>
+  <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl border-l-4 border-blue-400 transition">
+    <h3 class="text-lg font-semibold mb-1 text-blue-700">Instant Results</h3>
+    <p class="text-gray-600 text-base">Paste your text, click analyze, and see interpretation within seconds, including visual highlight of AI/Human segments.</p>
+  </div>
+  <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl border-l-4 border-violet-400 transition">
+    <h3 class="text-lg font-semibold mb-1 text-violet-700">History Tracking</h3>
+    <p class="text-gray-600 text-base">Your analysis history is always saved and accessible from your dashboard.</p>
+  </div>
+</section>
+
+<section class="mt-12 max-w-3xl mx-auto p-6 bg-white rounded-2xl shadow flex flex-col space-y-3">
+  <h2 class="text-2xl font-bold text-emerald-600">What is Verity AI?</h2>
+  <p class="text-gray-700"><b>Verity AI</b> is a free, easy-to-use tool that checks whether any text (essay, email, assignment, article, etc.) was written by artificial intelligence or a real human. It uses Google's latest Gemini model for detection accuracy.</p>
+  <h3 class="text-xl font-semibold text-blue-600">How to Use:</h3>
+  <ul class="list-disc list-inside text-gray-600">
+    <li>Click <b>"Analyze Text Now"</b> above, or use the menu.</li>
+    <li>Paste or type in any sample text.</li>
+    <li>Press Analyze and get scores, charts, and highlights showing which parts look AI/human.</li>
+  </ul>
+  <h3 class="text-xl font-semibold text-violet-600">Who is it for?</h3>
+  <p class="text-gray-600">Verity AI is perfect for teachers, students, writers, researchers, and anyone curious about generative AI in text.</p>
+</section>
+{% endblock %}

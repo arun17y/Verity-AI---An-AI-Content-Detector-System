@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mx-auto max-w-2xl bg-white p-8 rounded-2xl shadow-lg relative">
+  <h2 class="text-2xl font-bold mb-2 text-emerald-700">Analyze Any Text for AI Content</h2>
+  <p class="mb-4 text-gray-600">
+    Paste a paragraph, assignment, email, or essay — or upload a file. You’ll get instant AI% and human% likelihood, with clear highlights.
+  </p>
+
+  <form id="analyzeForm" method="POST" enctype="multipart/form-data" class="space-y-5">
+    <!-- Textarea input -->
+    <textarea name="text" rows="8" placeholder="Paste or type your text here..." 
+      class="w-full border-2 border-emerald-300 focus:border-emerald-500 transition rounded-xl px-4 py-3 text-base shadow resize-none bg-gray-50"></textarea>
+
+    <div class="text-center text-gray-500 font-semibold">OR</div>
+
+    <!-- File upload -->
+    <input type="file" name="file" accept=".pdf,.docx" 
+      class="w-full border-2 border-dashed border-emerald-300 rounded-xl p-3 text-gray-600 cursor-pointer bg-gray-50 hover:border-emerald-500 transition"/>
+
+    <!-- Submit button -->
+    <button type="submit"
+      class="w-full py-3 bg-gradient-to-r from-emerald-500 to-green-400 text-white font-semibold rounded-xl shadow hover:from-emerald-600 hover:to-green-500 transition text-lg flex items-center justify-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+      Analyze
+    </button>
+  </form>
+</div>
+
+<!-- Loader Overlay -->
+<div id="loaderOverlay" class="hidden fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+  <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+    <div class="spinner mx-auto mb-4"></div>
+    <div id="progressText" class="progress-text text-gray-700 font-medium">Analyzing... 0%</div>
+    <div class="w-full bg-gray-200 h-2 rounded-full mt-3">
+      <div id="progressFill" class="bg-emerald-500 h-2 rounded-full" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
